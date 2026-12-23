@@ -9,7 +9,7 @@ export const Route = createFileRoute("/projects")({
   head: () =>
     createPageHead(
       "Jovarax Projects | Digital Products & Technology",
-      "Explore Jovarax Tools, the upcoming MindAtlas platform, and the Jovarax Space Intelligence project.",
+      "Explore Jovarax Tools, the upcoming MindAtlas platform, Jovarax Space Intelligence, and the OlympicGuru e-commerce platform.",
       "/projects",
     ),
   component: ProjectsPage,

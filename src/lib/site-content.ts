@@ -1,40 +1,39 @@
 import { Clapperboard, Code2, Megaphone, PenTool, Sparkles, type LucideIcon } from "lucide-react";
 
 export const SITE_NAME = "JOVARAX";
+export const SITE_DISPLAY_NAME = "Jovarax";
 export const SITE_URL = "https://jovarax.com";
 export const CONTACT_EMAIL = "jovaraxofficial@gmail.com";
+export const BLOG_URL = "https://jovarax.blogspot.com/";
+export const OLYMPICGURU_URL = "https://olympicguru.com/";
 
 /**
  * Dedicated WhatsApp contact action URL.
- * TODO: Confirm the full international number — "91950043636" has 9 digits after India's 91 code.
  */
 export const WHATSAPP_URL = "https://wa.me/91950043636";
 
 /**
- * Official Jovarax brand logo asset paths.
- * Replace these empty strings with the paths under /public once the original logo files are added
- * (for example: logoOnLight: "/jovarax-logo.png", logoOnDark: "/jovarax-logo.png").
+ * Official Jovarax brand logo assets (derived directly from the uploaded original logo).
  */
 export const BRAND_ASSETS = {
-  logoOnLight: "",
-  logoOnDark: "",
-  width: 140,
-  height: 36,
+  logoOnLight: "/jovarax-logo.png",
+  logoOnDark: "/jovarax-logo.png",
+  ogImage: "/og-image.png",
+  width: 399,
+  height: 399,
 } as const;
 
 /**
- * Official Jovarax social media profile URLs.
- * Leave empty until verified URLs are provided — placeholders are displayed instead of fake links.
+ * Verified official Jovarax social and publishing links.
  */
 export const SOCIAL_LINKS = {
-  /** Example: "https://www.instagram.com/yourhandle/" */
-  instagram: "",
-  /** Example: "https://www.linkedin.com/company/yourcompany/" */
-  linkedin: "",
+  instagram: "https://www.instagram.com/jovarax/",
+  linkedin: "https://www.linkedin.com/company/jovarax-pvt-ltd/posts/?viewAsMember=true",
+  blog: BLOG_URL,
 } as const;
 
 export function getVerifiedSocialUrls(): string[] {
-  return [SOCIAL_LINKS.instagram, SOCIAL_LINKS.linkedin].filter(Boolean);
+  return [SOCIAL_LINKS.instagram, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.blog].filter(Boolean);
 }
 
 export type Service = {
@@ -102,7 +101,7 @@ export type Project = {
   category: string;
   description: string;
   status: "Available" | "Upcoming";
-  visual: "tools" | "mindatlas" | "space";
+  visual: "tools" | "mindatlas" | "space" | "olympicguru";
   website?: string;
   github?: string;
 };
@@ -132,6 +131,15 @@ export const PROJECTS: Project[] = [
     status: "Available",
     visual: "space",
     github: "https://github.com/MOSHEK077/Jovarax_Space_Intelligence",
+  },
+  {
+    name: "OlympicGuru",
+    category: "E-commerce Platform",
+    description:
+      "A modern e-commerce platform designed to deliver a smooth online shopping experience with product discovery, organized shopping categories, customer-focused functionality, and a streamlined purchasing journey.",
+    status: "Available",
+    visual: "olympicguru",
+    website: OLYMPICGURU_URL,
   },
 ];
 

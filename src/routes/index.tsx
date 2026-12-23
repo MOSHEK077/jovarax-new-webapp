@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 import {
+  BRAND_ASSETS,
   CONTACT_EMAIL,
   FAQS,
   PROJECTS,
@@ -33,6 +34,7 @@ function Index() {
         name: SITE_NAME,
         url: SITE_URL,
         email: CONTACT_EMAIL,
+        logo: `${SITE_URL}${BRAND_ASSETS.logoOnLight}`,
         slogan: "Digital Solutions. Creative Possibilities.",
         description:
           "A digital technology and creative solutions brand focused on web experiences, digital products, and creative content.",
@@ -92,7 +94,16 @@ function Index() {
             <span className="hero-orbit hero-orbit--outer" aria-hidden="true" />
             <span className="hero-orbit hero-orbit--inner" aria-hidden="true" />
             <span className="hero-orbit-core" aria-hidden="true">
-              J
+              <img
+                src={BRAND_ASSETS.logoOnDark}
+                alt=""
+                width={BRAND_ASSETS.width}
+                height={BRAND_ASSETS.height}
+                className="hero-orbit-logo"
+                decoding="async"
+                loading="eager"
+                fetchPriority="high"
+              />
             </span>
             <div className="hero-art-wording">
               <span>IDEAS</span>

@@ -114,9 +114,9 @@ function ContactPage() {
             <div className="contact-social-block">
               <p className="eyebrow">
                 <span className="eyebrow-mark" aria-hidden="true" />
-                SOCIAL
+                SOCIAL &amp; LINKS
               </p>
-              <SocialList />
+              <SocialList ids={["instagram", "linkedin", "blog"]} />
             </div>
           </div>
 

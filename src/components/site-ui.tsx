@@ -134,8 +134,34 @@ function ProjectArtwork({ visual, name }: Pick<Project, "visual" | "name">) {
           </span>
         </div>
       ) : null}
+      {visual === "olympicguru" ? (
+        <div className="commerce-art-layout">
+          <div className="commerce-art-top">
+            <span className="commerce-art-label">ONLINE SHOPPING</span>
+            <span className="commerce-art-badge">E-COMMERCE</span>
+          </div>
+          <div className="commerce-art-title">
+            OlympicGuru
+            <span>Storefront · Categories · Checkout</span>
+          </div>
+          <div className="commerce-art-tiles">
+            <div className="commerce-art-tile">
+              <span />
+              <i />
+            </div>
+            <div className="commerce-art-tile">
+              <span />
+              <i />
+            </div>
+            <div className="commerce-art-tile">
+              <span />
+              <i />
+            </div>
+          </div>
+        </div>
+      ) : null}
       <div className="project-art-footline">
-        <span>CREATIVITY × TECHNOLOGY</span>
+        <span>{visual === "olympicguru" ? "E-COMMERCE PLATFORM" : "CREATIVITY × TECHNOLOGY"}</span>
         <span>↗</span>
       </div>
     </div>
@@ -161,8 +187,18 @@ export function ProjectCard({ project }: { project: Project }) {
         <h3>{project.name}</h3>
         <p>{project.description}</p>
         {externalUrl ? (
-          <a className="text-link" href={externalUrl} target="_blank" rel="noopener noreferrer">
-            {project.website ? "Visit project" : "View on GitHub"}
+          <a
+            className="text-link"
+            href={externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={
+              project.website
+                ? `Visit ${project.name} website (opens in a new tab)`
+                : `View ${project.name} on GitHub (opens in a new tab)`
+            }
+          >
+            {project.website ? "Visit Website" : "View on GitHub"}
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         ) : (

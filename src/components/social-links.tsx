@@ -1,6 +1,6 @@
-import { ArrowUpRight, Instagram, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, BookOpen, Instagram, Linkedin, Mail } from "lucide-react";
 
-import { CONTACT_EMAIL, SOCIAL_LINKS, WHATSAPP_URL } from "@/lib/site-content";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site-content";
 
 export function WhatsAppIcon({ size = 16 }: { size?: number }) {
   return (
@@ -22,12 +22,12 @@ export function WhatsAppIcon({ size = 16 }: { size?: number }) {
 }
 
 type SocialItem = {
-  id: "instagram" | "linkedin" | "whatsapp" | "email";
+  id: "instagram" | "linkedin" | "blog" | "email";
   label: string;
   ariaLabel: string;
   href: string;
   external: boolean;
-  icon: "instagram" | "linkedin" | "whatsapp" | "email";
+  icon: "instagram" | "linkedin" | "blog" | "email";
 };
 
 const SOCIAL_ITEMS: SocialItem[] = [
@@ -48,12 +48,12 @@ const SOCIAL_ITEMS: SocialItem[] = [
     icon: "linkedin",
   },
   {
-    id: "whatsapp",
-    label: "WhatsApp",
-    ariaLabel: "Chat with Jovarax on WhatsApp (opens in a new tab)",
-    href: WHATSAPP_URL,
+    id: "blog",
+    label: "Jovarax Blog",
+    ariaLabel: "Read the Jovarax Blog (opens in a new tab)",
+    href: SOCIAL_LINKS.blog,
     external: true,
-    icon: "whatsapp",
+    icon: "blog",
   },
   {
     id: "email",
@@ -71,8 +71,8 @@ function renderIcon(icon: SocialItem["icon"], size: number) {
       return <Instagram size={size} aria-hidden="true" />;
     case "linkedin":
       return <Linkedin size={size} aria-hidden="true" />;
-    case "whatsapp":
-      return <WhatsAppIcon size={size} />;
+    case "blog":
+      return <BookOpen size={size} aria-hidden="true" />;
     case "email":
       return <Mail size={size} aria-hidden="true" />;
   }
@@ -80,80 +80,52 @@ function renderIcon(icon: SocialItem["icon"], size: number) {
 
 export function SocialIconRow({
   variant = "dark",
-  includeContact = true,
+  ids = ["instagram", "linkedin"],
 }: {
   variant?: "dark" | "light";
-  includeContact?: boolean;
+  ids?: Array<SocialItem["id"]>;
 }) {
-  const items = includeContact
-    ? SOCIAL_ITEMS
-    : SOCIAL_ITEMS.filter((item) => item.id === "instagram" || item.id === "linkedin");
+  const items = SOCIAL_ITEMS.filter((item) => ids.includes(item.id));
 
   return (
     <div
       className={`social-icon-row social-icon-row--${variant}`}
-      aria-label="Jovarax social and contact links"
+      aria-label="Jovarax social media links"
     >
-      {items.map((item) =>
-        item.href ? (
-          <a
-            key={item.id}
-            className="social-icon-btn"
-            href={item.href}
-            aria-label={item.ariaLabel}
-            title={item.label}
-            {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            {renderIcon(item.icon, 16)}
-          </a>
-        ) : (
-          <span
-            key={item.id}
-            className="social-icon-btn social-icon-btn--pending"
-            aria-label={`${item.label} profile URL placeholder — not yet configured`}
-            title={`${item.label} URL pending`}
-          >
-            {renderIcon(item.icon, 16)}
-          </span>
-        ),
-      )}
+      {items.map((item) => (
+        <a
+          key={item.id}
+          className="social-icon-btn"
+          href={item.href}
+          aria-label={item.ariaLabel}
+          title={item.label}
+          {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {renderIcon(item.icon, 16)}
+        </a>
+      ))}
     </div>
   );
 }
 
-export function SocialList() {
-  const profileItems = SOCIAL_ITEMS.filter(
-    (item) => item.id === "instagram" || item.id === "linkedin",
-  );
+export function SocialList({ ids = ["instagram", "linkedin"] }: { ids?: Array<SocialItem["id"]> }) {
+  const items = SOCIAL_ITEMS.filter((item) => ids.includes(item.id));
 
   return (
     <div className="social-list">
-      {profileItems.map((item) =>
-        item.href ? (
-          <a
-            key={item.id}
-            className="social-item"
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={item.ariaLabel}
-          >
-            {renderIcon(item.icon, 16)}
-            <span>{item.label}</span>
-            <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-        ) : (
-          <span
-            key={item.id}
-            className="social-item social-item--pending"
-            aria-label={`${item.label} profile URL pending`}
-          >
-            {renderIcon(item.icon, 16)}
-            <span>{item.label}</span>
-            <span className="social-pending">URL pending</span>
-          </span>
-        ),
-      )}
+      {items.map((item) => (
+        <a
+          key={item.id}
+          className="social-item"
+          href={item.href}
+          aria-label={item.ariaLabel}
+          {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {renderIcon(item.icon, 16)}
+          <span>{item.label}</span>
+          {item.external ? <ArrowUpRight size={13} aria-hidden="true" /> : null}
+        </a>
+      ))}
     </div>
   );
 }
