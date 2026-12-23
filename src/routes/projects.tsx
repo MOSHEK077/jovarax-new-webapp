@@ -6,11 +6,12 @@ import { PROJECTS } from "@/lib/site-content";
 import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects")({
-  head: () => createPageHead(
-    "Jovarax Projects | Digital Products & Technology",
-    "Explore Jovarax Tools, the upcoming MindAtlas platform, and the Jovarax Space Intelligence project.",
-    "/projects",
-  ),
+  head: () =>
+    createPageHead(
+      "Jovarax Projects | Digital Products & Technology",
+      "Explore Jovarax Tools, the upcoming MindAtlas platform, and the Jovarax Space Intelligence project.",
+      "/projects",
+    ),
   component: ProjectsPage,
 });
 
@@ -26,16 +27,27 @@ function ProjectsPage() {
       <section className="section section-projects projects-page-section">
         <div className="site-container">
           <div className="project-grid">
-            {PROJECTS.map((project) => <ProjectCard key={project.name} project={project} />)}
+            {PROJECTS.map((project) => (
+              <ProjectCard key={project.name} project={project} />
+            ))}
           </div>
-          <p className="portfolio-note">Additional website and creative work can be added here as finished examples become available.</p>
+          <p className="portfolio-note">
+            Additional website and creative work can be added here as finished examples become
+            available.
+          </p>
         </div>
       </section>
 
       <section className="section section-soft portfolio-services">
         <div className="site-container portfolio-services-inner">
-          <SectionHeading eyebrow="HAVE SOMETHING IN MIND?" title="Your project could be next." description="Business websites, web applications, posters, graphic design, video editing, and promotional content are all welcome inquiries." />
-          <Link to="/contact" className="button button--dark">Talk about a project <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <SectionHeading
+            eyebrow="HAVE SOMETHING IN MIND?"
+            title="Your project could be next."
+            description="Business websites, web applications, posters, graphic design, video editing, and promotional content are all welcome inquiries."
+          />
+          <Link to="/contact" className="button button--dark">
+            Talk about a project <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </>

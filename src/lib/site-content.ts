@@ -1,21 +1,41 @@
-import {
-  Clapperboard,
-  Code2,
-  Megaphone,
-  PenTool,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
+import { Clapperboard, Code2, Megaphone, PenTool, Sparkles, type LucideIcon } from "lucide-react";
 
 export const SITE_NAME = "JOVARAX";
 export const SITE_URL = "https://jovarax.com";
 export const CONTACT_EMAIL = "jovaraxofficial@gmail.com";
+
+/**
+ * Dedicated WhatsApp contact action URL.
+ * TODO: Confirm the full international number — "91950043636" has 9 digits after India's 91 code.
+ */
 export const WHATSAPP_URL = "https://wa.me/91950043636";
 
+/**
+ * Official Jovarax brand logo asset paths.
+ * Replace these empty strings with the paths under /public once the original logo files are added
+ * (for example: logoOnLight: "/jovarax-logo.png", logoOnDark: "/jovarax-logo.png").
+ */
+export const BRAND_ASSETS = {
+  logoOnLight: "",
+  logoOnDark: "",
+  width: 140,
+  height: 36,
+} as const;
+
+/**
+ * Official Jovarax social media profile URLs.
+ * Leave empty until verified URLs are provided — placeholders are displayed instead of fake links.
+ */
 export const SOCIAL_LINKS = {
+  /** Example: "https://www.instagram.com/yourhandle/" */
   instagram: "",
+  /** Example: "https://www.linkedin.com/company/yourcompany/" */
   linkedin: "",
-};
+} as const;
+
+export function getVerifiedSocialUrls(): string[] {
+  return [SOCIAL_LINKS.instagram, SOCIAL_LINKS.linkedin].filter(Boolean);
+}
 
 export type Service = {
   title: string;
@@ -123,8 +143,7 @@ export const FAQS = [
   },
   {
     question: "Can Jovarax build business websites?",
-    answer:
-      "Yes. Business websites are one of the web development services offered by Jovarax.",
+    answer: "Yes. Business websites are one of the web development services offered by Jovarax.",
   },
   {
     question: "Does Jovarax develop web applications?",

@@ -1,21 +1,29 @@
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { PageIntro, SectionHeading } from "@/components/site-ui";
+import { SocialList, WhatsAppIcon } from "@/components/social-links";
 import { buildInquiryMailto } from "@/lib/contact";
-import { CONTACT_EMAIL, SERVICES, SOCIAL_LINKS, WHATSAPP_URL } from "@/lib/site-content";
+import { CONTACT_EMAIL, SERVICES, WHATSAPP_URL } from "@/lib/site-content";
 import { createPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => createPageHead(
-    "Contact Jovarax | Start a Project Inquiry",
-    "Contact Jovarax about a website, digital product, design, video editing, or marketing project.",
-    "/contact",
-  ),
+  head: () =>
+    createPageHead(
+      "Contact Jovarax | Start a Project Inquiry",
+      "Contact Jovarax about a website, digital product, design, video editing, or marketing project.",
+      "/contact",
+    ),
   component: ContactPage,
 });
 
@@ -46,7 +54,9 @@ function ContactPage() {
     });
 
     setPreparedMailto(mailto);
-    setStatusMessage("Your email app will open with a ready-to-send message. Review it and press Send there; this page does not send the email.");
+    setStatusMessage(
+      "Your email app will open with a ready-to-send message. Review it and press Send there; this page does not send the email.",
+    );
   }
 
   function resetPreparedEmail() {
@@ -65,58 +75,162 @@ function ContactPage() {
       <section className="section contact-section">
         <div className="site-container contact-layout">
           <div className="contact-details">
-            <SectionHeading eyebrow="SAY HELLO" title="A good project starts with a conversation." description="Choose the way that works best for you. The inquiry form prepares an email on your device." />
-            <a className="contact-method" href={`mailto:${CONTACT_EMAIL}`}><span className="contact-method-icon"><Mail size={18} aria-hidden="true" /></span><span><small>EMAIL</small><strong>{CONTACT_EMAIL}</strong></span><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a className="contact-method" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><span className="contact-method-icon"><MessageCircle size={18} aria-hidden="true" /></span><span><small>WHATSAPP</small><strong>Chat on WhatsApp</strong></span><ArrowUpRight size={17} aria-hidden="true" /></a>
+            <SectionHeading
+              eyebrow="SAY HELLO"
+              title="A good project starts with a conversation."
+              description="Choose the way that works best for you. The inquiry form prepares an email on your device."
+            />
+            <a
+              className="contact-method"
+              href={`mailto:${CONTACT_EMAIL}`}
+              aria-label={`Email Jovarax at ${CONTACT_EMAIL}`}
+            >
+              <span className="contact-method-icon">
+                <Mail size={18} aria-hidden="true" />
+              </span>
+              <span>
+                <small>EMAIL</small>
+                <strong>{CONTACT_EMAIL}</strong>
+              </span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <a
+              className="contact-method"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with Jovarax on WhatsApp (opens in a new tab)"
+            >
+              <span className="contact-method-icon">
+                <WhatsAppIcon size={18} />
+              </span>
+              <span>
+                <small>WHATSAPP</small>
+                <strong>Chat on WhatsApp</strong>
+              </span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
 
             <div className="contact-social-block">
-              <p className="eyebrow"><span className="eyebrow-mark" aria-hidden="true" />SOCIAL</p>
-              <div className="contact-social-row">
-                {SOCIAL_LINKS.instagram ? <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} aria-hidden="true" /></a> : <span>Instagram <small>link to be added</small></span>}
-                {SOCIAL_LINKS.linkedin ? <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></a> : <span>LinkedIn <small>link to be added</small></span>}
-              </div>
+              <p className="eyebrow">
+                <span className="eyebrow-mark" aria-hidden="true" />
+                SOCIAL
+              </p>
+              <SocialList />
             </div>
           </div>
 
           <div className="inquiry-panel">
-            <div className="inquiry-panel-heading"><span>PROJECT INQUIRY</span><span>JX / 01</span></div>
+            <div className="inquiry-panel-heading">
+              <span>PROJECT INQUIRY</span>
+              <span>JX / 01</span>
+            </div>
             <h2>Tell us about it.</h2>
-            <p className="form-intro">Complete the details below. Your email application will open with a draft for you to review and send.</p>
+            <p className="form-intro">
+              Complete the details below. Your email application will open with a draft for you to
+              review and send.
+            </p>
 
             <form className="inquiry-form" onSubmit={handleSubmit} onChange={resetPreparedEmail}>
               <div className="form-field">
-                <Label htmlFor="name">Your name <span aria-hidden="true">*</span></Label>
+                <Label htmlFor="name">
+                  Your name <span aria-hidden="true">*</span>
+                </Label>
                 <Input id="name" name="name" autoComplete="name" required placeholder="Name" />
               </div>
               <div className="form-field">
-                <Label htmlFor="email">Email address <span aria-hidden="true">*</span></Label>
-                <Input id="email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
+                <Label htmlFor="email">
+                  Email address <span aria-hidden="true">*</span>
+                </Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  placeholder="you@example.com"
+                />
               </div>
               <div className="form-field">
-                <Label htmlFor="service">Service required <span aria-hidden="true">*</span></Label>
-                <Select name="service" value={service} required onValueChange={(value) => { setService(value); setServiceError(false); resetPreparedEmail(); }}>
-                  <SelectTrigger id="service" className="form-select-trigger" aria-describedby={serviceError ? "service-error" : undefined}>
+                <Label htmlFor="service">
+                  Service required <span aria-hidden="true">*</span>
+                </Label>
+                <Select
+                  name="service"
+                  value={service}
+                  required
+                  onValueChange={(value) => {
+                    setService(value);
+                    setServiceError(false);
+                    resetPreparedEmail();
+                  }}
+                >
+                  <SelectTrigger
+                    id="service"
+                    className="form-select-trigger"
+                    aria-invalid={serviceError || undefined}
+                    aria-describedby={serviceError ? "service-error" : undefined}
+                  >
                     <SelectValue placeholder="Choose a service" />
                   </SelectTrigger>
                   <SelectContent>
-                    {SERVICES.map((item) => <SelectItem key={item.title} value={item.title}>{item.title}</SelectItem>)}
+                    {SERVICES.map((item) => (
+                      <SelectItem key={item.title} value={item.title}>
+                        {item.title}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
-                {serviceError ? <span className="field-error" id="service-error">Choose a service to continue.</span> : null}
+                {serviceError ? (
+                  <span className="field-error" id="service-error">
+                    Choose a service to continue.
+                  </span>
+                ) : null}
               </div>
               <div className="form-field">
-                <Label htmlFor="description">Project description <span aria-hidden="true">*</span></Label>
-                <textarea id="description" name="description" required rows={5} placeholder="What would you like to create?" />
+                <Label htmlFor="description">
+                  Project description <span aria-hidden="true">*</span>
+                </Label>
+                <textarea
+                  id="description"
+                  name="description"
+                  required
+                  rows={5}
+                  placeholder="What would you like to create?"
+                />
               </div>
               <div className="form-field">
-                <Label htmlFor="budget">Budget <span className="optional-label">Optional</span></Label>
+                <Label htmlFor="budget">
+                  Budget <span className="optional-label">Optional</span>
+                </Label>
                 <Input id="budget" name="budget" placeholder="If you have one in mind" />
               </div>
 
-              <p className="form-privacy-note">This form does not send or store your details. It prepares an email addressed to Jovarax.</p>
-              <button type="submit" className="button button--dark form-submit">Prepare email <ArrowUpRight size={16} aria-hidden="true" /></button>
-              {statusMessage ? <p className="form-status" role="status">{statusMessage}</p> : null}
-              {preparedMailto ? <a className="button button--outline form-email-link" href={preparedMailto} onClick={() => setStatusMessage("Your email app is opening. Review the message and press Send there; it has not been sent by this website.")}>Open email app <ArrowUpRight size={16} aria-hidden="true" /></a> : null}
+              <p className="form-privacy-note">
+                This form does not send or store your details. It prepares an email addressed to
+                Jovarax.
+              </p>
+              <button type="submit" className="button button--dark form-submit">
+                Prepare email <ArrowUpRight size={16} aria-hidden="true" />
+              </button>
+              {statusMessage ? (
+                <p className="form-status" role="status" aria-live="polite">
+                  {statusMessage}
+                </p>
+              ) : null}
+              {preparedMailto ? (
+                <a
+                  className="button button--outline form-email-link"
+                  href={preparedMailto}
+                  onClick={() =>
+                    setStatusMessage(
+                      "Your email app is opening. Review the message and press Send there; it has not been sent by this website.",
+                    )
+                  }
+                >
+                  Open email app <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              ) : null}
             </form>
           </div>
         </div>

@@ -1,13 +1,44 @@
-import { useState } from "react";
-import { ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
-import {
-  CONTACT_EMAIL,
-  SITE_NAME,
-  SOCIAL_LINKS,
-  WHATSAPP_URL,
-} from "@/lib/site-content";
+import { BRAND_ASSETS, CONTACT_EMAIL, SITE_NAME, WHATSAPP_URL } from "@/lib/site-content";
+import { SocialIconRow, SocialList } from "@/components/social-links";
+
+function BrandMark({ surface }: { surface: "light" | "dark" }) {
+  const logoSrc = surface === "dark" ? BRAND_ASSETS.logoOnDark : BRAND_ASSETS.logoOnLight;
+
+  if (logoSrc) {
+    return (
+      <img
+        src={logoSrc}
+        alt={SITE_NAME}
+        width={BRAND_ASSETS.width}
+        height={BRAND_ASSETS.height}
+        className={`brand-logo brand-logo--${surface}`}
+        decoding="async"
+        loading={surface === "light" ? "eager" : "lazy"}
+        fetchPriority={surface === "light" ? "high" : "auto"}
+      />
+    );
+  }
+
+  return (
+    <>
+      <span className="brand-name">{SITE_NAME}</span>
+      <span className="brand-dot" aria-hidden="true" />
+    </>
+  );
+}
+
+const NAV_ITEMS = [
+  { to: "/", label: "Home", exact: true },
+  { to: "/about", label: "About", exact: false },
+  { to: "/services", label: "Services", exact: false },
+  { to: "/projects", label: "Projects", exact: false },
+  { to: "/products", label: "Products", exact: false },
+  { to: "/contact", label: "Contact", exact: false },
+] as const;
 
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16,12 +47,24 @@ function SiteHeader() {
     setMenuOpen(false);
   }
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
   return (
     <header className="site-header">
       <div className="site-container header-inner">
         <Link to="/" className="brand-lockup" aria-label={`${SITE_NAME} home`} onClick={closeMenu}>
-          <span className="brand-name">JOVARAX</span>
-          <span className="brand-dot" aria-hidden="true" />
+          <BrandMark surface="light" />
         </Link>
 
         <button
@@ -40,23 +83,20 @@ function SiteHeader() {
           id="primary-navigation"
           aria-label="Primary navigation"
         >
-          <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "nav-link nav-link--active" }} className="nav-link" onClick={closeMenu}>
-            Home
-          </Link>
-          <Link to="/about" activeProps={{ className: "nav-link nav-link--active" }} className="nav-link" onClick={closeMenu}>
-            About
-          </Link>
-          <Link to="/services" activeProps={{ className: "nav-link nav-link--active" }} className="nav-link" onClick={closeMenu}>
-            Services
-          </Link>
-          <Link to="/projects" activeProps={{ className: "nav-link nav-link--active" }} className="nav-link" onClick={closeMenu}>
-            Projects
-          </Link>
-          <Link to="/products" activeProps={{ className: "nav-link nav-link--active" }} className="nav-link" onClick={closeMenu}>
-            Products
-          </Link>
-          <Link to="/contact" activeProps={{ className: "nav-link nav-link--active" }} className="nav-link" onClick={closeMenu}>
-            Contact
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              {...(item.exact ? { activeOptions: { exact: true } } : {})}
+              activeProps={{ className: "nav-link nav-link--active" }}
+              className="nav-link"
+              onClick={closeMenu}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link to="/contact" className="button button--dark nav-mobile-cta" onClick={closeMenu}>
+            Let&apos;s talk <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </nav>
 
@@ -68,39 +108,25 @@ function SiteHeader() {
   );
 }
 
-function SocialLink({ label, href }: { label: string; href: string }) {
-  const Icon = label === "Instagram" ? Instagram : Linkedin;
-
-  if (!href) {
-    return (
-      <span className="social-item social-item--pending" aria-label={`${label} profile link not provided`}>
-        <Icon size={16} aria-hidden="true" />
-        <span>{label}</span>
-        <span className="social-pending">Link to be added</span>
-      </span>
-    );
-  }
-
-  return (
-    <a className="social-item" href={href} target="_blank" rel="noreferrer">
-      <Icon size={16} aria-hidden="true" />
-      <span>{label}</span>
-      <ArrowUpRight size={13} aria-hidden="true" />
-    </a>
-  );
-}
-
 function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-container">
         <div className="footer-top">
           <div className="footer-brand-block">
-            <Link to="/" className="brand-lockup brand-lockup--footer" aria-label={`${SITE_NAME} home`}>
-              <span className="brand-name">JOVARAX</span>
-              <span className="brand-dot" aria-hidden="true" />
+            <Link
+              to="/"
+              className="brand-lockup brand-lockup--footer"
+              aria-label={`${SITE_NAME} home`}
+            >
+              <BrandMark surface="dark" />
             </Link>
-            <p className="footer-tagline">Digital Solutions.<br />Creative Possibilities.</p>
+            <p className="footer-tagline">
+              Digital Solutions.
+              <br />
+              Creative Possibilities.
+            </p>
+            <SocialIconRow variant="dark" includeContact />
           </div>
 
           <div className="footer-column">
@@ -114,24 +140,36 @@ function SiteFooter() {
 
           <div className="footer-column">
             <p className="footer-label">Get in touch</p>
-            <a href={`mailto:${CONTACT_EMAIL}`}>Email Jovarax</a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+            <a href={`mailto:${CONTACT_EMAIL}`} aria-label={`Email Jovarax at ${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with Jovarax on WhatsApp (opens in a new tab)"
+            >
+              Chat on WhatsApp <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
           </div>
 
           <div className="footer-column footer-socials">
             <p className="footer-label">Social</p>
-            <SocialLink label="Instagram" href={SOCIAL_LINKS.instagram} />
-            <SocialLink label="LinkedIn" href={SOCIAL_LINKS.linkedin} />
+            <SocialList />
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 JOVARAX. All Rights Reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {SITE_NAME}. All Rights Reserved.
+          </p>
           <div className="footer-legal">
             <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/terms-and-conditions">Terms and Conditions</Link>
           </div>
-          <a className="back-to-top" href="#top">Back to top ↑</a>
+          <a className="back-to-top" href="#top" aria-label="Scroll back to top">
+            Back to top ↑
+          </a>
         </div>
       </div>
     </footer>
@@ -141,7 +179,9 @@ function SiteFooter() {
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <div id="top" className="site-frame">
         <SiteHeader />
         <main id="main-content">{children}</main>
