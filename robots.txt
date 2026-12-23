@@ -1,0 +1,9 @@
+
+# Jovarax - Robots.txt
+# Official Website: https://jovarax.com/
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://jovarax.com/sitemap.xml
